@@ -1,6 +1,10 @@
 #!/bin/sh
 set -e
-rm -f /tmp/.X99-lock /browser/profile/Singleton*
+ulimit -n 4096
+rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /browser/profile/Singleton*
+if [ ! -s /browser/vnc-password ]; then
+    (umask 077 && tr -dc A-Za-z0-9 < /dev/urandom | head -c 8 > /browser/vnc-password)
+fi
 Xvfb :99 -screen 0 1280x900x24 -nolisten tcp &
 until [ -e /tmp/.X11-unix/X99 ]; do sleep 0.2; done
 x11vnc -display :99 -localhost -forever -shared -quiet -passwdfile /browser/vnc-password &

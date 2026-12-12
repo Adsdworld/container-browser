@@ -4,4 +4,4 @@ A headed Chromium driven by the Playwright MCP server, with a virtual display (X
 
 The image is published as `ghcr.io/adsdworld/container-browser:latest`.
 
-Usage: mount `/browser` for the profile and the VNC password file `/browser/vnc-password`, then pass the Playwright MCP options as the command, for example `--host 0.0.0.0 --port 8931`.
+Usage: mount `/browser` for the profile and the VNC password file `/browser/vnc-password` (created with 8 random characters when it is missing), then pass the Playwright MCP options as the command, for example `--host 0.0.0.0 --port 8931`.
