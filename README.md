@@ -1,10 +1,48 @@
 # container-browser
 
-A headed Chromium driven by the Playwright MCP server, with a virtual display (Xvfb) and a noVNC page on port 6080, so a person can sign in once and the profile stays in `/browser/profile`.
+[![Image](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml)
+[![Container image](https://img.shields.io/badge/ghcr.io-container--browser-blue?logo=docker)](https://github.com/Adsdworld/container-browser/pkgs/container/container-browser)
 
-The image is published as `ghcr.io/adsdworld/container-browser:latest`.
+**A real Chromium that an AI agent drives over MCP, and that a person signs in to once.**
 
-Usage: mount `/browser` for the profile and the VNC password file `/browser/vnc-password` (created with 8 random characters when it is missing), then pass the Playwright MCP options as the command, for example `--host 0.0.0.0 --port 8931`.
+The agent gets a browser through the [Playwright MCP server](https://github.com/microsoft/playwright-mcp). The sign-in (WhatsApp Web, a mailbox, any site that asks for a person) is done by you, once, in a web page; the profile stays in a volume, so the agent finds itself signed in after every restart.
+
+## Quick start
+
+```yaml
+services:
+  browser:
+    image: ghcr.io/adsdworld/container-browser:latest
+    command:
+      - --shared-browser-context
+      - --host=0.0.0.0
+      - --port=8931
+      - --allowed-hosts=browser:8931
+      - --allowed-origins=https://web.whatsapp.com;https://*.whatsapp.net   # the sites the agent may open
+    shm_size: 1gb
+    ports:
+      - "6080:6080"                 # the sign-in page, for you only
+    volumes:
+      - ./browser:/browser          # the profile and the password of the page
+    restart: unless-stopped
+```
+
+The agent (or any MCP client) uses `http://browser:8931/mcp`. To sign in, open `http://localhost:6080/vnc.html` and give the password in `./browser/vnc-password` (8 random characters, created at the first start). The page shows the browser; sign in as you would on your own computer.
+
+`--allowed-origins` limits the sites the browser may reach, and `--allowed-hosts` the clients that may ask for it: set both. Anything after the image name is an option of the Playwright MCP server. Do not publish port 6080 to the internet.
+
+## Ecosystem
+
+Part of a set of containers around [container-agent-claude](https://github.com/Adsdworld/container-agent-claude),
+which runs Claude Code as an autonomous agent in a Docker container or on Kubernetes:
+
+- [container-firewall](https://github.com/Adsdworld/container-firewall): limits what the agent reaches, by address or by domain, and cannot be changed by it
+- [container-backup](https://github.com/Adsdworld/container-backup): keeps a versioned copy of the agent's folders, out of its reach
+- [container-agent-to-agent](https://github.com/Adsdworld/container-agent-to-agent): lets other agents reach it over the A2A protocol
+
+## What is inside
+
+A headed Chromium (not headless, so sites treat it as a normal browser), the Playwright MCP server, a virtual display (Xvfb) and a noVNC page on port 6080. The image is `ghcr.io/adsdworld/container-browser:latest`. `/browser/profile` holds the browser profile and `/browser/vnc-password` the password of the page.
 
 ## Memory and CPU
 
