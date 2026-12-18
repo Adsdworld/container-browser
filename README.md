@@ -1,5 +1,8 @@
 # container-browser
 
+[![Image](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml)
+[![Container image](https://img.shields.io/badge/ghcr.io-container--browser-blue?logo=docker)](https://github.com/Adsdworld/container-browser/pkgs/container/container-browser)
+
 **A real Chromium that an AI agent drives over MCP, and that a person signs in to once.**
 
 The agent gets a browser through the [Playwright MCP server](https://github.com/microsoft/playwright-mcp). The sign-in (WhatsApp Web, a mailbox, any site that asks for a person) is done by you, once, in a web page; the profile stays in a volume, so the agent finds itself signed in after every restart.
