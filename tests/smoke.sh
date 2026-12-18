@@ -9,7 +9,13 @@ name=browser-smoke
 port=18931
 dir=$(mktemp -d)
 chmod 777 "$dir"
-trap 'docker rm -f "$name" > /dev/null 2>&1 || true; rm -rf "$dir"' EXIT
+# The profile belongs to the browser user, so it is emptied from a container.
+cleanup() {
+    docker rm -f "$name" > /dev/null 2>&1 || true
+    docker run --rm --user 0:0 -v "$dir:/browser" --entrypoint sh "$image" -c 'rm -rf /browser/* /browser/.[!.]*' > /dev/null 2>&1 || true
+    rm -rf "$dir"
+}
+trap cleanup EXIT
 
 docker run -d --name "$name" --shm-size 1g -p "127.0.0.1:$port:8931" -p 127.0.0.1:16080:6080 \
     -v "$dir:/browser" "$image" --host 0.0.0.0 --port 8931 --allowed-hosts "127.0.0.1:$port" > /dev/null
