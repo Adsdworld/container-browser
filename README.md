@@ -1,7 +1,10 @@
 # container-browser
 
 [![Image](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml/badge.svg?branch=main)](https://github.com/Adsdworld/container-browser/actions/workflows/image.yml)
+[![License](https://img.shields.io/github/license/Adsdworld/container-browser)](LICENSE)
 [![Container image](https://img.shields.io/badge/ghcr.io-container--browser-blue?logo=docker)](https://github.com/Adsdworld/container-browser/pkgs/container/container-browser)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18355/badge)](https://www.bestpractices.dev/projects/18355)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Adsdworld/container-browser/badge)](https://scorecard.dev/viewer/?uri=github.com/Adsdworld/container-browser)
 
 **A real Chromium that an AI agent drives over MCP, and that a person signs in to once.**
 
