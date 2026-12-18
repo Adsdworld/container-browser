@@ -1,0 +1,7 @@
+# DL3007: the base image is the latest Playwright MCP on purpose, so that the
+# browser and the MCP server stay current; the smoke test checks each build.
+# DL3008: the packages come from the base image's Ubuntu release, and a version
+# pin of each package would break the build at every update.
+ignored:
+  - DL3007
+  - DL3008
