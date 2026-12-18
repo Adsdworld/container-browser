@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as the documentation says
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Image version
+      description: The tag of the image, or the digest you pulled.
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command and options
+      description: The options you pass to the container (the Playwright MCP server options), without secrets.
+      render: text
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The output of `docker logs` of the container.
+      render: text
