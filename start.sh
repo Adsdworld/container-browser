@@ -1,5 +1,7 @@
 #!/bin/sh
 set -e
+# dash, the sh of this image, has ulimit -n
+# shellcheck disable=SC3045
 ulimit -n 4096
 rm -f /tmp/.X99-lock /tmp/.X11-unix/X99 /browser/profile/Singleton*
 if [ ! -s /browser/vnc-password ]; then
